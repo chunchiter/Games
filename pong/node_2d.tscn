@@ -1,0 +1,107 @@
+[gd_scene load_steps=9 format=3 uid="uid://b1a826je6twwl"]
+
+[ext_resource type="Script" uid="uid://diak504hkmkmd" path="res://main.gd" id="1_q6r6c"]
+[ext_resource type="Script" uid="uid://cmj1f40mksnwd" path="res://character_body_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://ddeowforiuke1" path="res://player_02.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://c5277muof6vgq" path="res://ball.gd" id="3_epypp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtcfe"]
+size = Vector2(40, 99)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0hol4"]
+radius = 21.023796
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(1154, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(7, 642.5)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_q6r6c")
+
+[node name="Player1" type="CharacterBody2D" parent="."]
+position = Vector2(0, 14)
+script = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1"]
+position = Vector2(20, 49.5)
+shape = SubResource("RectangleShape2D_wtcfe")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="Player1"]
+custom_minimum_size = Vector2(20, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player2" type="CharacterBody2D" parent="."]
+position = Vector2(1115, 17)
+script = ExtResource("2_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2"]
+position = Vector2(20, 49.5)
+shape = SubResource("RectangleShape2D_wtcfe")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="Player2"]
+custom_minimum_size = Vector2(20, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Ball" type="CharacterBody2D" parent="."]
+position = Vector2(89, 278)
+script = ExtResource("3_epypp")
+
+[node name="ColorRect" type="ColorRect" parent="Ball"]
+custom_minimum_size = Vector2(15, 15)
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+position = Vector2(19, 20)
+shape = SubResource("CircleShape2D_0hol4")
+debug_color = Color(0.65222704, 2.0455568e-06, 1.4439226e-07, 0.41960785)
+
+[node name="WallTop" type="StaticBody2D" parent="."]
+position = Vector2(11, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop"]
+position = Vector2(566, 1.5)
+shape = SubResource("RectangleShape2D_epypp")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="WallLow" type="StaticBody2D" parent="."]
+position = Vector2(11, 643)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLow"]
+position = Vector2(566, 1.5)
+shape = SubResource("RectangleShape2D_epypp")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 553.0
+offset_top = 34.0
+offset_right = 593.0
+offset_bottom = 83.0
+text = "0-0
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoalLeft" type="Area2D" parent="."]
+
+[node name="GoalLeft" type="CollisionShape2D" parent="GoalLeft"]
+position = Vector2(-4.5, 322.75)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[node name="GoalRight" type="Area2D" parent="."]
+
+[node name="GoalRight" type="CollisionShape2D" parent="GoalRight"]
+position = Vector2(1155, 323)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[connection signal="body_entered" from="GoalLeft" to="." method="_on_goal_left_body_entered"]
+[connection signal="body_entered" from="GoalRight" to="." method="_on_goal_right_body_entered"]
